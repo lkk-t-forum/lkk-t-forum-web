@@ -135,6 +135,7 @@ Google 只負責證明「這個人是誰」：登入那一刻，把 Google 給�
 | 位置 | 負責 |
 |---|---|
 | `index.html` | 頁面的骨架與 Content-Security-Policy |
+| `privacy.html` | 隱私權政策，不用登入就看得到。Google 登入要發布給所有人使用時需要它的網址 |
 | `css/style.css` | 樣式。以手機為主排版；主色定義在最上面 |
 | `js/config.js` | 後端的網址與 Google 用戶端 ID |
 | `js/main.js` | 進入點：確認登入狀態、看網址決定畫面、跟著別的分頁登出或換帳號 |
@@ -347,6 +348,7 @@ The backend runs on a free-tier host that sleeps after a while without requests,
 | Location | Responsibility |
 |---|---|
 | `index.html` | The page skeleton and the Content-Security-Policy |
+| `privacy.html` | Privacy policy, readable without signing in. Google requires its address before sign-in can be published to everyone |
 | `css/style.css` | Styles, laid out mobile-first; the main colours are defined at the top |
 | `js/config.js` | The backend's URL and the Google client ID |
 | `js/main.js` | Entry point: checks the sign-in state, picks the screen from the URL, follows sign-outs and account switches in other tabs |

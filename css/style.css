@@ -152,6 +152,31 @@ body {
   padding: 1.2rem var(--side) 3rem;
 }
 
+.site-footer {
+  padding: 0 var(--side) 1.5rem;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.site-footer a {
+  color: var(--muted);
+}
+
+/* 隱私權政策（privacy.html）：純文字的長頁面。 */
+.policy h3 {
+  margin: 1.6rem 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.policy ul {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+
+.policy li + li {
+  margin-top: 0.4rem;
+}
+
 /* ── 共用的小零件 ─────────────────────────── */
 
 .toolbar {
