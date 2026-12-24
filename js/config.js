@@ -10,4 +10,4 @@ export const API_BASE_URL = isLocal
 // Google 登入用的 OAuth 用戶端 ID。這是公開的值，不是秘密。
 // 要跟 backend 的設定 GOOGLE_CLIENT_ID 一樣。
 export const GOOGLE_CLIENT_ID =
-  "1089673206336-8q0m6a60vvjjifbk7ii4k4q62brko2u3.apps.googleusercontent.com";
+  "1064555433465-4g397t5os9md9pv829ftgkg7pakol22m.apps.googleusercontent.com";
