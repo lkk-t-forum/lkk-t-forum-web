@@ -24,7 +24,7 @@
 ```
 minyou-t-forum/                 總覽用的 repo，把下面兩支掛在一起，本身不部署
 ├── minyou-t-forum-backend/     後端：Flask API，部署在 Render
-└── minyou-t-forum-web/         ← 這支 repo：靜態網頁，部署在 GitHub Pages
+└── lkk-t-forum-web/            ← 這支 repo：靜態網頁，部署在 GitHub Pages
 ```
 
 打開網頁時，`js/main.js` 先確認登入狀態，再決定顯示哪個畫面：
@@ -236,7 +236,7 @@ This repo is the frontend: plain HTML, CSS and JavaScript, no framework and no b
 ```
 minyou-t-forum/                 Overview repo that mounts the two below; never deployed itself
 ├── minyou-t-forum-backend/     Backend: Flask API, deployed on Render
-└── minyou-t-forum-web/         ← this repo: static pages, deployed on GitHub Pages
+└── lkk-t-forum-web/            ← this repo: static pages, deployed on GitHub Pages
 ```
 
 When the page opens, `js/main.js` checks the sign-in state and then decides which screen to show:
