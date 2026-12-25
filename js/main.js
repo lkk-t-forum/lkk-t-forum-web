@@ -36,7 +36,7 @@ import {
   unreachableScreen,
 } from "./screens.js";
 import { clearSession, getAccount, getToken, isStaff, setAccount, watchOtherTabs } from "./session.js";
-import { el, fill, showLoading } from "./ui.js";
+import { confirmDialog, el, fill, showLoading } from "./ui.js";
 
 // 還不能使用論壇的人，頁首在名字旁邊標出他現在的狀態。
 const STATE_LABELS = { unregistered: "未註冊", pending: "審核中", disabled: "已停用" };
@@ -44,6 +44,7 @@ const STATE_LABELS = { unregistered: "未註冊", pending: "審核中", disabled
 const view = document.getElementById("view");
 const tabs = document.getElementById("tabs");
 const accountBox = document.getElementById("account");
+const signOutEverywhereButton = document.getElementById("sign-out-everywhere");
 
 /**
  * 每次換畫面都給一個新的容器。上一個畫面還沒回來的請求之後才回來時，
@@ -62,6 +63,7 @@ function freshBox() {
  * 這就是重新整理、關掉再打開都不用重新登入的原因。
  */
 async function start() {
+  showFooterButton();
   if (!getToken()) {
     showLogin();
     return;
@@ -117,18 +119,52 @@ function showLogin(notice) {
   loginScreen(freshBox(), applyAccount, notice);
 }
 
-function signOut() {
-  // 請 backend 把這張憑證作廢。不等它回來：就算這一步失敗，也不該擋住使用者登出。
-  api.post("/auth/logout", undefined, { reauth: false }).catch(() => {});
+/** 忘掉這個瀏覽器的登入狀態，回到登入頁。notice 是登入頁上要先顯示的提示。 */
+function leave(notice) {
   forgetGoogleAccount();
   clearSession();
   // 下一位在這台裝置登入的人從頭開始，不接續這一位停的畫面。
   clearRoute();
-  showLogin();
+  showLogin(notice);
+}
+
+function signOut() {
+  // 請 backend 把這張憑證作廢。不等它回來：就算這一步失敗，也不該擋住使用者登出。
+  api.post("/auth/logout", undefined, { reauth: false }).catch(() => {});
+  leave();
+}
+
+/**
+ * 在自己每一台裝置上登出。例如手機掉了：在別的裝置登入，按這個，掉了的那一支就不能用了。
+ *
+ * 跟一般的登出不同，要等 backend 說作廢了才離開：沒有成功卻顯示已經登出，
+ * 使用者會以為安全了，掉了的手機其實還能用。
+ */
+async function signOutEverywhere() {
+  const sure = await confirmDialog("確定要在你所有的裝置上登出嗎？包含現在這一台，之後要重新登入。", "全部登出");
+  if (!sure) return;
+  try {
+    await api.delete("/auth/sessions");
+  } catch (error) {
+    view.prepend(
+      el("p", { class: "save-message save-message-error", role: "alert", text: `沒有登出：${error.message}` }),
+    );
+    return;
+  }
+  leave("你已經在所有的裝置上登出。");
+}
+
+/**
+ * 頁尾的「登出所有裝置」：瀏覽器裡有憑證就顯示，不等 backend 說是誰。撿到手機的人可能把這個帳號
+ * 的額度用完，本人打開網頁只看得到「操作太頻繁」，這時候正需要按它。
+ */
+function showFooterButton() {
+  signOutEverywhereButton.hidden = !getToken();
 }
 
 /** 頁首右邊：名稱與角色、後台入口、登出。 */
 function renderAccountBox() {
+  showFooterButton();
   const account = getAccount();
   if (!account) {
     accountBox.hidden = true;
@@ -322,6 +358,7 @@ function followOtherTab(change) {
 setAuthHandlers({ reauthenticate, blocked: recheck });
 watchOtherTabs(followOtherTab);
 window.addEventListener("hashchange", render);
+signOutEverywhereButton.addEventListener("click", signOutEverywhere);
 start();
 
 // ── 讓伺服器在有人使用的期間保持醒著 ─────────────────────

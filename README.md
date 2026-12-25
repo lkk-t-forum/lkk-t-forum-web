@@ -45,7 +45,7 @@ minyou-t-forum/                 總覽用的 repo，把下面兩支掛在一起�
 
 ### 登入狀態為什麼存在瀏覽器裡
 
-登入之後，關掉分頁、重新整理、關掉瀏覽器再打開，都還是登入狀態；只有按登出、太久沒用，或帳號被停用才會登出。
+登入之後，關掉分頁、重新整理、關掉瀏覽器再打開，都還是登入狀態；只有按登出、太久沒用，或帳號被停用才會登出。頁尾另外有「登出所有裝置」，手機掉了的時候用，瀏覽器裡有憑證就看得到，不等後端回應；它要等後端說憑證作廢了才算登出，沒有成功會說明，不會讓人以為已經安全了。
 
 Google 只負責證明「這個人是誰」：登入那一刻，把 Google 給的憑證交給後端，換成後端自己發的登入憑證，存在 localStorage（`js/session.js`）。之後打開網頁，直接拿存著的憑證去問後端。不靠 Google 的自動登入決定有沒有登入：它會因為我們控制不了的原因拒絕。
 
@@ -105,7 +105,7 @@ Google 只負責證明「這個人是誰」：登入那一刻，把 Google 給�
 
 - **文檔上傳只有一顆按鈕**：按下去就是選檔案，選好就開始上傳，可以一次選好幾個，畫面上看不到檔案實際放在哪裡：操作的人只需要知道「丟上去，住戶就下載得到」。太大或類型不對的檔案在瀏覽器就先擋下來，上限與類型是後端告訴前端的，不是兩邊各寫一份。好幾個檔案一個一個傳，哪一個沒傳上去會個別說明。上傳用 `FormData`，`Content-Type` 要讓瀏覽器自己產生，裡面有一段分隔字串。
 - **成員管理**：版主只能改一般使用者的帳號，角色只有管理員能改，畫面上會把不能改的鎖起來。每一列有「登出他所有的裝置」（自己那一列沒有）。
-- **操作紀錄**：只有管理員看得到，列出版主與管理員做過的事與被拒絕的操作，新的在前面，只能看不能改。
+- **操作紀錄**：只有管理員看得到，列出版主與管理員做過的事與被拒絕的操作，新的在前面，只能看不能改。每一筆以 email 為主：名稱是本人自己取的，可以取得跟別人一樣。
 
 ### 字為什麼這麼大
 
@@ -258,7 +258,7 @@ The whole site is files a browser runs directly: `index.html` loads `js/main.js`
 
 ### Why the Sign-in State Is Kept in the Browser
 
-After signing in, closing the tab, reloading, or quitting and reopening the browser all keep you signed in; only signing out, a long period of no use, or a disabled account signs you out.
+After signing in, closing the tab, reloading, or quitting and reopening the browser all keep you signed in; only signing out, a long period of no use, or a disabled account signs you out. The footer also has "Sign out of all devices", for when a phone is lost, shown whenever the browser holds a token without waiting for the backend; it only counts once the backend confirms the tokens are invalid, and says so if it fails, so nobody is left thinking they are safe.
 
 Google only proves who the person is: at sign-in, Google's token is handed to the backend and exchanged for the backend's own session token, kept in localStorage (`js/session.js`). Later visits ask the backend with the stored token directly. Google's automatic sign-in doesn't decide whether you are signed in: it can refuse for reasons outside our control.
 
@@ -318,7 +318,7 @@ Announcements and posts carry up to five pictures each. Each is shrunk in the br
 
 - **Uploading documents is one button**: pressing it opens the file picker, and uploading starts as soon as files are chosen, several at a time; where files are stored never appears: the operator only needs to know "drop it in and residents can download it". Files that are too large or of the wrong type are stopped in the browser, using the limit and types the backend reports rather than a second copy. Several files go one at a time, and each failure is reported separately. Uploads use `FormData`, and the browser must generate `Content-Type` itself because it contains a boundary string.
 - **Member management**: moderators can change regular users only, and only administrators can change roles; the page locks what can't be changed. Each row has "Sign out of all devices" (except your own).
-- **Action log**: administrators only. It lists what moderators and administrators did and the refused operations, newest first, read-only.
+- **Action log**: administrators only. It lists what moderators and administrators did and the refused operations, newest first, read-only. Each row leads with the email: people choose their own display names and can copy someone else's.
 
 ### Why the Text Is So Large
 

@@ -36,7 +36,11 @@
     <noscript>這個網站需要開啟 JavaScript 才能使用。</noscript>
   </main>
 
-  <footer class="site-footer"><a href="privacy.html">隱私權政策</a></footer>
+  <footer class="site-footer">
+    <a href="privacy.html">隱私權政策</a>
+    <!-- 登入之後才看得到。很少用到，所以放在這裡，不跟頁首的「登出」擠在一起，免得按錯。 -->
+    <button id="sign-out-everywhere" class="footer-link" type="button" hidden>登出所有裝置</button>
+  </footer>
 
   <!-- Google 登入按鈕用的元件。 -->
   <script id="google-script" src="https://accounts.google.com/gsi/client" async defer></script>

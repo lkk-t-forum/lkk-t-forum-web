@@ -282,7 +282,7 @@ function memberItem(member, onSaved, onStale) {
   const message = el("p", { class: "save-message", role: "status" });
   const saveButton = el("button", { class: "button button-primary", type: "button", text: "儲存" });
   const approveButton = el("button", { class: "button", type: "button", text: "通過審核" });
-  // 例如他的手機掉了：讓他在每一台裝置上登出，帳號不會被停用。自己的帳號用頁首的「登出」就好。
+  // 例如他的手機掉了：讓他在每一台裝置上登出，帳號不會被停用。自己的帳號用頁尾的「登出所有裝置」。
   const signOutButton = el("button", { class: "button", type: "button", text: "登出他所有的裝置" });
   signOutButton.hidden = isSelf || locked;
 
@@ -463,6 +463,10 @@ function loadActions(box) {
   loadPage();
 }
 
+/**
+ * 紀錄的一列。主要顯示 email：那是 Google 驗證過的。名稱是本人自己取的，可以取得跟別人一樣，
+ * 只能放在旁邊參考。
+ */
 function actionRow(item) {
   const kind = TARGET_KINDS[item.action.split(".")[0]];
   const target = item.target_id === null ? "" : kind ? `${kind} #${item.target_id}` : item.target_id;
@@ -472,8 +476,11 @@ function actionRow(item) {
     el(
       "div",
       { class: "document-info" },
-      el("span", { class: "member-email", text: item.actor_name || item.actor_email }),
-      el("span", { class: "entry-meta message-line", text: formatTime(item.created_at) }),
+      el("span", { class: "member-email", text: item.actor_email }),
+      el("span", {
+        class: "entry-meta message-line",
+        text: [item.actor_name, formatTime(item.created_at)].filter(Boolean).join("・"),
+      }),
     ),
     el("span", { text: [ACTION_LABELS[item.action] || item.action, target].filter(Boolean).join("　") }),
     item.outcome === "denied" && el("span", { class: "badge", text: "被拒絕" }),
