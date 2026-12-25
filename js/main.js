@@ -45,6 +45,9 @@ const view = document.getElementById("view");
 const tabs = document.getElementById("tabs");
 const accountBox = document.getElementById("account");
 const signOutEverywhereButton = document.getElementById("sign-out-everywhere");
+const siteTitle = document.getElementById("site-title");
+// 公開的名稱，寫在 index.html。
+const PUBLIC_NAME = document.title;
 
 /**
  * 每次換畫面都給一個新的容器。上一個畫面還沒回來的請求之後才回來時，
@@ -64,6 +67,7 @@ function freshBox() {
  */
 async function start() {
   showFooterButton();
+  showForumName();
   if (!getToken()) {
     showLogin();
     return;
@@ -162,9 +166,20 @@ function showFooterButton() {
   signOutEverywhereButton.hidden = !getToken();
 }
 
+/**
+ * 頁首與瀏覽器分頁上的論壇名稱。已審核的成員看到完整的名稱，其他人看到公開的名稱。
+ * 完整的名稱由 backend 確認過身分才給（見 backend 的 account_json），不寫在網頁的檔案裡。
+ */
+function showForumName() {
+  const name = getAccount()?.forum_name || PUBLIC_NAME;
+  document.title = name;
+  siteTitle.textContent = name;
+}
+
 /** 頁首右邊：名稱與角色、後台入口、登出。 */
 function renderAccountBox() {
   showFooterButton();
+  showForumName();
   const account = getAccount();
   if (!account) {
     accountBox.hidden = true;

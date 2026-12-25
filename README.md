@@ -1,6 +1,6 @@
 # 中文
 
-## 老爺華廈論壇 — 前端
+## 社區論壇 — 前端
 
 小社區住戶論壇的前端網站：登入、註冊、四個頁籤（社區公告、社區論壇、社區文檔，以及一個預留的），加上新增公告、上傳文檔、管理成員的後台。這份文件分成兩個獨立的部分，請依需求閱讀：
 
@@ -50,6 +50,10 @@ minyou-t-forum/                 總覽用的 repo，把下面兩支掛在一起�
 Google 只負責證明「這個人是誰」：登入那一刻，把 Google 給的憑證交給後端，換成後端自己發的登入憑證，存在 localStorage（`js/session.js`）。之後打開網頁，直接拿存著的憑證去問後端。不靠 Google 的自動登入決定有沒有登入：它會因為我們控制不了的原因拒絕。
 
 啟動時連不上後端不會把人登出：連不上不代表憑證失效，畫面會顯示「暫時連不上伺服器」和再試一次的按鈕。
+
+### 完整的名稱為什麼不在網頁裡
+
+沒登入、審核中、已停用的人，看到的都是公開的名稱「社區論壇」；審核通過的成員，頁首與瀏覽器分頁的標題才換成完整的名稱。網頁的檔案誰都看得到，只在畫面上藏起來沒有用，所以完整的名稱由後端確認過身分之後才給（`forum_name`），也不存進 localStorage。
 
 ### 用到一半憑證失效、或帳號狀態變了
 
@@ -213,7 +217,7 @@ python3 -m http.server 8180 --bind 127.0.0.1
 
 # English
 
-## 老爺華廈論壇 — Frontend
+## 社區論壇 — Frontend (Community Forum)
 
 The frontend website of a small residents' forum: sign-in, registration, four tabs (Community Announcements, Community Forum, Community Documents, and one reserved), plus an admin page for adding announcements, uploading documents and managing members. This document has two independent parts; read whichever you need:
 
@@ -263,6 +267,10 @@ After signing in, closing the tab, reloading, or quitting and reopening the brow
 Google only proves who the person is: at sign-in, Google's token is handed to the backend and exchanged for the backend's own session token, kept in localStorage (`js/session.js`). Later visits ask the backend with the stored token directly. Google's automatic sign-in doesn't decide whether you are signed in: it can refuse for reasons outside our control.
 
 If the backend can't be reached at start-up, nobody is signed out: unreachable doesn't mean the token is invalid. The screen shows "can't reach the server" with a retry button.
+
+### Why the Full Name Isn't in the Page
+
+People who haven't signed in, are under review or have been disabled all see the public name, 社區論壇. Only approved members see the full name in the header and the browser tab. Anyone can read a page's files, so hiding it on screen would achieve nothing; the backend sends the full name only after checking who is asking (`forum_name`), and it isn't kept in localStorage.
 
 ### When the Token Expires or the Account Changes Mid-use
 

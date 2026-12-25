@@ -9,14 +9,15 @@
   -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; img-src 'self' data: blob:; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://lkk-t-forum-backend.onrender.com http://localhost:5180 https://accounts.google.com/gsi/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>老爺華廈論壇</title>
+  <!-- 這是公開的名稱。完整的名稱只給已審核的成員看，不能寫在這裡：網頁的原始碼誰都看得到。 -->
+  <title>社區論壇</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="site-header-inner">
-      <h1 class="site-title">老爺華廈論壇</h1>
+      <h1 id="site-title" class="site-title">社區論壇</h1>
       <!-- 登入之後這裡顯示名稱、後台入口與登出，內容由 js/main.js 填。 -->
       <div id="account" class="account" hidden></div>
     </div>

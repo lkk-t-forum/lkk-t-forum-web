@@ -18,7 +18,7 @@ export function loginScreen(container, onSignedIn, notice = "") {
     el(
       "section",
       { class: "card card-center" },
-      el("h2", { class: "page-title", text: "歡迎來到老爺華廈論壇" }),
+      el("h2", { class: "page-title", text: "歡迎來到社區論壇" }),
       el("p", { class: "card-text", text: "這裡是社區住戶專用的論壇，請用 Google 帳號登入。" }),
       buttonBox,
       error,

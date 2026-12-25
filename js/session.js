@@ -8,7 +8,8 @@ const STORAGE_KEY = "minyou-t-forum.session";
 // 存在瀏覽器裡的內容：{ token: 登入憑證, email, name: Google 帳號上的名稱 }
 let stored = readStored();
 
-// backend 回報的帳號狀態：{ email, state, authorized, user }。還沒問過 backend 之前是 null。
+// backend 回報的帳號狀態：{ email, state, authorized, forum_name, user }。還沒問過 backend 之前是 null。
+// forum_name 是論壇的完整名稱，已審核的成員才有，所以只留在記憶體，不存進瀏覽器。
 let account = null;
 
 function readStored() {
