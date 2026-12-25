@@ -17,14 +17,14 @@
 
 給一個社區的住戶用的小論壇的網頁。住戶用 Google 帳號登入，註冊後要經過審核才能使用。
 
-這支 repo 是前端，只有 HTML、CSS、JavaScript，沒有框架，也沒有 build 流程。資料全部來自後端 [`minyou-t-forum-backend`](https://github.com/beethoreven/minyou-t-forum-backend) 的 API。
+這支 repo 是前端，只有 HTML、CSS、JavaScript，沒有框架，也沒有 build 流程。資料全部來自後端 [`lkk-t-forum-backend`](https://github.com/beethoreven/lkk-t-forum-backend) 的 API。
 
 ### 系統架構
 
 ```
-minyou-t-forum/                 總覽用的 repo，把下面兩支掛在一起，本身不部署
-├── minyou-t-forum-backend/     後端：Flask API，部署在 Render
-└── lkk-t-forum-web/            ← 這支 repo：靜態網頁，部署在 GitHub Pages
+lkk-t-forum/                總覽用的 repo，把下面兩支掛在一起，本身不部署
+├── lkk-t-forum-backend/    後端：Flask API，部署在 Render
+└── lkk-t-forum-web/        ← 這支 repo：靜態網頁，部署在 GitHub Pages
 ```
 
 打開網頁時，`js/main.js` 先確認登入狀態，再決定顯示哪個畫面：
@@ -173,7 +173,7 @@ Google 只負責證明「這個人是誰」：登入那一刻，把 Google 給�
 
 ### 1. 先把後端跑起來
 
-照 [`minyou-t-forum-backend`](https://github.com/beethoreven/minyou-t-forum-backend) 的說明，讓後端在 `http://localhost:5180` 跑起來。
+照 [`lkk-t-forum-backend`](https://github.com/beethoreven/lkk-t-forum-backend) 的說明，讓後端在 `http://localhost:5180` 跑起來。
 
 ### 2. 填設定
 
@@ -234,14 +234,14 @@ The two parts are deliberately separate; don't cross-read them. The report is ba
 
 The web pages of a small forum for the residents of one community. Residents sign in with a Google account and must be reviewed after registering.
 
-This repo is the frontend: plain HTML, CSS and JavaScript, no framework and no build step. All data comes from the API of the backend, [`minyou-t-forum-backend`](https://github.com/beethoreven/minyou-t-forum-backend).
+This repo is the frontend: plain HTML, CSS and JavaScript, no framework and no build step. All data comes from the API of the backend, [`lkk-t-forum-backend`](https://github.com/beethoreven/lkk-t-forum-backend).
 
 ### System Architecture
 
 ```
-minyou-t-forum/                 Overview repo that mounts the two below; never deployed itself
-├── minyou-t-forum-backend/     Backend: Flask API, deployed on Render
-└── lkk-t-forum-web/            ← this repo: static pages, deployed on GitHub Pages
+lkk-t-forum/                Overview repo that mounts the two below; never deployed itself
+├── lkk-t-forum-backend/    Backend: Flask API, deployed on Render
+└── lkk-t-forum-web/        ← this repo: static pages, deployed on GitHub Pages
 ```
 
 When the page opens, `js/main.js` checks the sign-in state and then decides which screen to show:
@@ -390,7 +390,7 @@ The backend runs on a free-tier host that sleeps after a while without requests,
 
 ### 1. Get the Backend Running First
 
-Follow [`minyou-t-forum-backend`](https://github.com/beethoreven/minyou-t-forum-backend) to get the backend running at `http://localhost:5180`.
+Follow [`lkk-t-forum-backend`](https://github.com/beethoreven/lkk-t-forum-backend) to get the backend running at `http://localhost:5180`.
 
 ### 2. Fill In the Settings
 
